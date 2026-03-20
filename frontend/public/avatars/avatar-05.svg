@@ -1,0 +1,34 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Фон -->
+  <circle cx="100" cy="100" r="95" fill="#20C997"/>
+  
+  <!-- Лицо панды -->
+  <circle cx="100" cy="110" r="55" fill="#FFFFFF"/>
+  
+  <!-- Пятна панды -->
+  <ellipse cx="70" cy="95" rx="18" ry="14" fill="#2D3436"/>
+  <ellipse cx="130" cy="95" rx="18" ry="14" fill="#2D3436"/>
+  <ellipse cx="55" cy="115" rx="12" ry="10" fill="#2D3436"/>
+  <ellipse cx="145" cy="115" rx="12" ry="10" fill="#2D3436"/>
+  
+  <!-- Уши -->
+  <circle cx="55" cy="70" r="12" fill="#2D3436"/>
+  <circle cx="145" cy="70" r="12" fill="#2D3436"/>
+  
+  <!-- Кепка -->
+  <path d="M 50 85 Q 100 55 150 85" fill="#FA5252"/>
+  <rect x="45" y="82" width="110" height="12" rx="4" fill="#FA5252"/>
+  <circle cx="100" cy="75" r="8" fill="#FFFFFF"/>
+  
+  <!-- Глаза -->
+  <ellipse cx="70" cy="108" rx="10" ry="12" fill="#2D3436"/>
+  <ellipse cx="130" cy="108" rx="10" ry="12" fill="#2D3436"/>
+  <circle cx="73" cy="105" r="4" fill="#FFFFFF"/>
+  <circle cx="133" cy="105" r="4" fill="#FFFFFF"/>
+  
+  <!-- Нос -->
+  <ellipse cx="100" cy="125" rx="8" ry="5" fill="#2D3436"/>
+  
+  <!-- Рот -->
+  <path d="M 90 138 Q 100 145 110 138" stroke="#2D3436" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

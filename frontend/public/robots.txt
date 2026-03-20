@@ -1,0 +1,28 @@
+# Robots.txt для Giveaway Aggregator
+# Запрещаем индексацию служебных страниц
+
+User-agent: *
+
+# Разрешаем индексацию публичных страниц
+Allow: /
+Allow: /giveaway/
+
+# Запрещаем индексацию админ-панели
+Disallow: /admin
+Disallow: /admin/login
+Disallow: /admin/create
+Disallow: /admin/edit
+
+# Запрещаем индексацию авторизации и профилей
+Disallow: /auth
+Disallow: /profile
+
+# Запрещаем индексацию API
+Disallow: /api/
+
+# Запрещаем индексацию статических файлов
+Disallow: /src/
+Disallow: /node_modules/
+
+# Sitemap (публичные страницы)
+Sitemap: https://your-domain.ru/sitemap.xml

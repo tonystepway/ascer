@@ -1,0 +1,35 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Фон -->
+  <circle cx="100" cy="100" r="95" fill="#A5D8FF"/>
+  
+  <!-- Лицо белки -->
+  <circle cx="100" cy="110" r="50" fill="#C4A574"/>
+  
+  <!-- Уши с кисточками -->
+  <ellipse cx="55" cy="80" rx="12" ry="18" fill="#C4A574"/>
+  <ellipse cx="145" cy="80" rx="12" ry="18" fill="#C4A574"/>
+  <line x1="55" y1="65" x2="55" y2="55" stroke="#8B6914" stroke-width="3" stroke-linecap="round"/>
+  <line x1="145" y1="65" x2="145" y2="55" stroke="#8B6914" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- Хвост за головой -->
+  <path d="M 145 110 Q 170 100 165 85" stroke="#C4A574" stroke-width="15" fill="none" stroke-linecap="round"/>
+  
+  <!-- Кепка -->
+  <path d="M 52 82 Q 100 52 148 82" fill="#4DABF7"/>
+  <rect x="48" y="78" width="104" height="12" rx="4" fill="#4DABF7"/>
+  <path d="M 100 86 L 152 86 L 155 94 L 95 94 Z" fill="#339AF0"/>
+  
+  <!-- Глаза -->
+  <ellipse cx="78" cy="105" rx="8" ry="10" fill="#2D3436"/>
+  <ellipse cx="122" cy="105" rx="8" ry="10" fill="#2D3436"/>
+  <circle cx="80" cy="102" r="3" fill="#FFFFFF"/>
+  <circle cx="124" cy="102" r="3" fill="#FFFFFF"/>
+  
+  <!-- Нос -->
+  <ellipse cx="100" cy="120" rx="6" ry="4" fill="#2D3436"/>
+  
+  <!-- Рот и зубы -->
+  <path d="M 88 130 Q 100 138 112 130" stroke="#2D3436" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <rect x="96" y="128" width="3" height="5" fill="#FFFFFF"/>
+  <rect x="101" y="128" width="3" height="5" fill="#FFFFFF"/>
+</svg>

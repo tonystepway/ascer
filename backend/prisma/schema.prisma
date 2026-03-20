@@ -1,0 +1,113 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// МОДЕЛЬ ПОЛЬЗОВАТЕЛЯ (Анонимная авторизация)
+// ============================================
+model User {
+  id              String        @id @default(uuid())
+  publicId        String        @unique           // GW-7A3F-9K2M-P4R8
+  secretKeyHash   String                         // bcrypt хэш секрета
+  deviceLimit     Int           @default(0)       // 0 = без ограничений
+  lastLoginAt     DateTime?
+  createdAt       DateTime      @default(now())
+  participations  Participation[]
+
+  @@index([publicId])
+}
+
+// ============================================
+// МОДЕЛЬ АДМИНА (для админ-панели)
+// ============================================
+model Admin {
+  id        String   @id @default(uuid())
+  login     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  
+  @@index([login])
+}
+
+// ============================================
+// МОДЕЛЬ РОЗЫГРЫША
+// ============================================
+model Giveaway {
+  id                String        @id @default(uuid())
+  title             String
+  description       String
+  imageUrl          String
+  link              String
+  endDate           DateTime
+  category          String
+  organizer         String
+  isActive          Boolean       @default(true)
+  giveawayCategory  String        @default("Standard")
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  participations    Participation[]
+
+  @@index([category])
+  @@index([isActive])
+  @@index([endDate])
+  @@index([giveawayCategory])
+}
+
+// ============================================
+// МОДЕЛЬ ПРЕДЛОЖЕНИЯ РОЗЫГРЫША (от пользователей)
+// ============================================
+model GiveawaySuggestion {
+  id          String   @id @default(uuid())
+  userId      String?  // ID пользователя (если авторизован)
+  userPublicId String? // Public ID пользователя
+  link        String   // Ссылка на розыгрыш
+  comment     String?  // Комментарий пользователя
+  status      String   @default("pending") // pending, reviewed, added, rejected
+  createdAt   DateTime @default(now())
+  reviewedAt  DateTime?
+  adminId     String?  // Кто проверил
+
+  @@index([status])
+  @@index([userId])
+}
+
+// ============================================
+// МОДЕЛЬ УЧАСТИЯ ПОЛЬЗОВАТЕЛЯ В РОЗЫГРЫШЕ
+// ============================================
+model Participation {
+  id          String   @id @default(uuid())
+  userId      String   // ID зарегистрированного пользователя
+  giveawayId  String   // ID розыгрыша
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  giveaway    Giveaway @relation(fields: [giveawayId], references: [id], onDelete: Cascade)
+
+  // Один пользователь = одно участие в розыгрыше
+  @@unique([userId, giveawayId])
+  @@index([userId])
+  @@index([giveawayId])
+  @@index([createdAt])
+}
+
+// ============================================
+// МОДЕЛЬ ДНЕВНОЙ СТАТИСТИКИ (агрегированная)
+// ============================================
+model DailyStats {
+  id                  String   @id @default(uuid())
+  date                DateTime @db.Date  // Дата (00:00 МСК)
+  newRegistrations    Int      @default(0)  // Новые пользователи
+  activeUsers         Int      @default(0)  // Кто нажал "Участвовать" хотя бы раз
+  totalParticipations Int      @default(0)  // Всего кликов "Участвовать"
+  createdAt           DateTime @default(now())
+
+  @@unique([date])
+  @@index([date])
+}
